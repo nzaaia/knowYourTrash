@@ -1,0 +1,29 @@
+[gd_scene load_steps=5 format=3 uid="uid://bebddpqx6tw6q"]
+
+[ext_resource type="Script" path="res://scenes/bluebin.gd" id="1_16ysb"]
+[ext_resource type="Texture2D" uid="uid://rwgurij4vqe4" path="res://images/blue bin.png" id="1_yhj5g"]
+[ext_resource type="Texture2D" uid="uid://di6vouk7in5c2" path="res://images/bluebin.png" id="3_wqppo"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_oe2yx"]
+size = Vector2(47.9328, 40.6745)
+
+[node name="bluebin" type="Area2D"]
+scale = Vector2(2.04698, 1.98431)
+collision_layer = 2
+collision_mask = 4
+script = ExtResource("1_16ysb")
+
+[node name="BlueBin" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(2.44262, -7.05535)
+texture = ExtResource("1_yhj5g")
+
+[node name="Bluebin" type="Sprite2D" parent="."]
+position = Vector2(4.88525, -10.0791)
+texture = ExtResource("3_wqppo")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(1.9541, -9.57512)
+shape = SubResource("RectangleShape2D_oe2yx")
+
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

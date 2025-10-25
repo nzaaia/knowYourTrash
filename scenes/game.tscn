@@ -1,0 +1,244 @@
+[gd_scene load_steps=19 format=3 uid="uid://812wvtis3w1v"]
+
+[ext_resource type="Script" path="res://scenes/game.gd" id="1_talix"]
+[ext_resource type="PackedScene" uid="uid://bebddpqx6tw6q" path="res://scenes/bluebin.tscn" id="1_wd8aj"]
+[ext_resource type="PackedScene" uid="uid://jrn7y6jq2xqh" path="res://above_bin.tscn" id="2_c8wqv"]
+[ext_resource type="PackedScene" uid="uid://cvrmbtpsda431" path="res://scenes/ground.tscn" id="3_w0p0c"]
+[ext_resource type="PackedScene" uid="uid://dv616u2w4nhsv" path="res://greenbin.tscn" id="5_a2rkw"]
+[ext_resource type="PackedScene" uid="uid://deifmcdy5ljfo" path="res://graybin.tscn" id="6_dch5h"]
+[ext_resource type="PackedScene" uid="uid://biwygp0qu7kpl" path="res://trash_area.tscn" id="7_mlius"]
+[ext_resource type="Texture2D" uid="uid://0ij6wpxivna0" path="res://images/Untitled_design__1_-removebg-preview.png" id="8_hkgjd"]
+[ext_resource type="Texture2D" uid="uid://dakt1yeijh8fh" path="res://images/compost.png" id="9_dw8kd"]
+[ext_resource type="Texture2D" uid="uid://4m5k81patlvn" path="res://images/recycle.png" id="10_i8gtf"]
+[ext_resource type="PackedScene" uid="uid://85akim8w0ihv" path="res://seechart.tscn" id="11_52suj"]
+[ext_resource type="PackedScene" uid="uid://m3vql3k2jj8i" path="res://button.tscn" id="11_py25u"]
+[ext_resource type="AudioStream" uid="uid://bplvo7lqbdo5i" path="res://sounds/Loop.mp3" id="12_htuf6"]
+[ext_resource type="AudioStream" uid="uid://u4fp0auga3mc" path="res://sounds/correct.wav" id="13_gbyw1"]
+[ext_resource type="AudioStream" uid="uid://mfjs4fj65a8w" path="res://sounds/wronganswer-37702.mp3" id="14_ooaym"]
+[ext_resource type="PackedScene" uid="uid://y4jmoj5pr44u" path="res://chart.tscn" id="16_8mqbh"]
+[ext_resource type="FontFile" uid="uid://roy2e82n1gw2" path="res://images/PixelOperator8-Bold.ttf" id="17_jh1pr"]
+
+[sub_resource type="Curve2D" id="Curve2D_vcyfd"]
+
+[node name="Game" type="Node2D"]
+position = Vector2(514, 351)
+script = ExtResource("1_talix")
+
+[node name="Show" parent="." instance=ExtResource("11_52suj")]
+offset_left = 140.0
+offset_top = -73.0
+offset_right = 462.0
+offset_bottom = 23.0
+scale = Vector2(0.15, 0.15)
+
+[node name="ground" parent="." instance=ExtResource("3_w0p0c")]
+position = Vector2(-237, 83)
+scale = Vector2(0.402241, 0.439352)
+collision_layer = 1
+collision_mask = 4
+
+[node name="above_bin" parent="." instance=ExtResource("2_c8wqv")]
+unique_name_in_owner = true
+visible = false
+position = Vector2(54, -96.15)
+scale = Vector2(2.16837, -1.48594)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(19, 21)
+scale = Vector2(0.92, 1)
+zoom = Vector2(4.47, 4.47)
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 4.0
+autostart = true
+
+[node name="Timer2" type="Timer" parent="."]
+unique_name_in_owner = true
+wait_time = 11.0
+autostart = true
+
+[node name="bluebin" parent="." instance=ExtResource("1_wd8aj")]
+unique_name_in_owner = true
+position = Vector2(-78, 79)
+scale = Vector2(1.01423, 0.965759)
+
+[node name="Timer3" type="Timer" parent="."]
+unique_name_in_owner = true
+wait_time = 13.0
+autostart = true
+
+[node name="gametimer" type="Timer" parent="."]
+unique_name_in_owner = true
+wait_time = 120.0
+autostart = true
+
+[node name="greenbin" parent="." instance=ExtResource("5_a2rkw")]
+unique_name_in_owner = true
+position = Vector2(21, 76)
+
+[node name="graybin" parent="." instance=ExtResource("6_dch5h")]
+unique_name_in_owner = true
+position = Vector2(117, 80)
+
+[node name="remaining" type="Timer" parent="."]
+unique_name_in_owner = true
+autostart = true
+
+[node name="trash_area" parent="." instance=ExtResource("7_mlius")]
+visible = false
+position = Vector2(-78, -80)
+scale = Vector2(3.28, 3.6)
+
+[node name="trash_area2" parent="." instance=ExtResource("7_mlius")]
+visible = false
+position = Vector2(26, -86)
+scale = Vector2(3.28, 3.6)
+
+[node name="trash_area3" parent="." instance=ExtResource("7_mlius")]
+visible = false
+position = Vector2(117, -89)
+scale = Vector2(3.28, 3.6)
+
+[node name="Path2D" type="Path2D" parent="."]
+curve = SubResource("Curve2D_vcyfd")
+
+[node name="Path1" type="PathFollow2D" parent="Path2D"]
+unique_name_in_owner = true
+position = Vector2(-77, -105)
+
+[node name="Path2" type="PathFollow2D" parent="Path2D"]
+unique_name_in_owner = true
+position = Vector2(16, -114)
+
+[node name="Path3" type="PathFollow2D" parent="Path2D"]
+unique_name_in_owner = true
+position = Vector2(117, -109)
+
+[node name="UntitledDesign1-removebg-preview" type="Sprite2D" parent="."]
+position = Vector2(119, 70)
+scale = Vector2(0.124441, 0.0990609)
+texture = ExtResource("8_hkgjd")
+
+[node name="Compost" type="Sprite2D" parent="."]
+position = Vector2(22, 70)
+scale = Vector2(0.12793, 0.122083)
+texture = ExtResource("9_dw8kd")
+
+[node name="Recycle" type="Sprite2D" parent="."]
+position = Vector2(-76, 67)
+scale = Vector2(0.125839, 0.116726)
+texture = ExtResource("10_i8gtf")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+layer = -2
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer"]
+anchors_preset = -1
+anchor_left = 0.285
+anchor_top = 0.339
+anchor_right = 0.285
+anchor_bottom = 0.339
+offset_left = -593.2
+offset_top = -375.12
+offset_right = 1435.8
+offset_bottom = 730.88
+mouse_filter = 2
+color = Color(0.847059, 0.678431, 0.929412, 1)
+
+[node name="MarginContainer" type="VBoxContainer" parent="."]
+offset_left = -168.0
+offset_top = -77.0
+offset_right = -91.0
+offset_bottom = -51.0
+theme_override_constants/separation = 0
+
+[node name="GridContainer" type="GridContainer" parent="MarginContainer"]
+layout_mode = 2
+theme_override_constants/h_separation = 1
+theme_override_constants/v_separation = 7
+columns = 3
+
+[node name="Label4" type="Label" parent="MarginContainer/GridContainer"]
+layout_mode = 2
+text = "Time"
+
+[node name="Label3" type="Label" parent="MarginContainer/GridContainer"]
+layout_mode = 2
+text = ":"
+
+[node name="Time" type="Label" parent="MarginContainer/GridContainer"]
+unique_name_in_owner = true
+modulate = Color(0.533333, 1, 1, 1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 7
+text = "200"
+metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Label" parent="MarginContainer/GridContainer"]
+layout_mode = 2
+text = "Score"
+
+[node name="Label2" type="Label" parent="MarginContainer/GridContainer"]
+layout_mode = 2
+text = ":"
+
+[node name="Score_display" type="Label" parent="MarginContainer/GridContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 7
+text = "
+"
+metadata/_edit_use_anchors_ = true
+
+[node name="loop" type="AudioStreamPlayer2D" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("12_htuf6")
+volume_db = -12.186
+parameters/looping = true
+
+[node name="correct" type="AudioStreamPlayer2D" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("13_gbyw1")
+
+[node name="incorrect" type="AudioStreamPlayer2D" parent="."]
+unique_name_in_owner = true
+stream = ExtResource("14_ooaym")
+volume_db = 12.952
+pitch_scale = 3.5
+
+[node name="Button2" parent="." instance=ExtResource("11_py25u")]
+offset_left = 129.0
+offset_top = -88.0
+offset_right = 425.0
+offset_bottom = -23.0
+scale = Vector2(0.2, 0.2)
+
+[node name="chart" parent="." instance=ExtResource("16_8mqbh")]
+unique_name_in_owner = true
+visible = false
+offset_left = -52.0
+offset_top = 1.0
+offset_right = 711.28
+offset_bottom = 301.92
+scale = Vector2(0.35, 0.35)
+
+[node name="Gameover" type="Label" parent="."]
+unique_name_in_owner = true
+offset_left = -70.0
+offset_top = -29.0
+offset_right = 100.0
+offset_bottom = -13.0
+theme_override_fonts/font = ExtResource("17_jh1pr")
+theme_override_font_sizes/font_size = 16
+text = "Game Over :<"
+
+[connection signal="trash_spawned" from="." to="." method="_on_trash_spawned"]
+[connection signal="body_exited" from="above_bin" to="." method="_on_above_bin_body_exited"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="timeout" from="Timer2" to="." method="_on_timer_2_timeout"]
+[connection signal="body_entered" from="bluebin" to="bluebin" method="_on_body_entered"]
+[connection signal="timeout" from="Timer3" to="." method="_on_timer_3_timeout"]
+[connection signal="timeout" from="gametimer" to="." method="_on_game_timer_timeout"]
+[connection signal="body_entered" from="greenbin" to="greenbin" method="_on_body_entered"]
+[connection signal="timeout" from="remaining" to="." method="_on_remaining_timeout"]
